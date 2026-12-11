@@ -16,31 +16,37 @@ Mattermost confirms when you’ve successfully connected your account. You can c
 
 ## Customize your Google Calendar plugin
 
-Mattermost prompts you to configure the plugin based on your personal preferences with the following options. You only need to complete this step once.
+Mattermost prompts you to configure the plugin when you connect your account. You can change these settings at any time with `/gcal settings`.
 
-- **Update status**: The plugin can update your [Mattermost availability](https://docs.mattermost.com/preferences/set-your-status-availability.html#set-your-availability) when you have an event scheduled. See [Which events the plugin treats as meetings](#which-events-the-plugin-treats-as-meetings) for the conditions an event must meet.
+- **Update Status**: Whether the plugin updates your [Mattermost availability](https://docs.mattermost.com/preferences/set-your-status-availability.html#set-your-availability) during events. See [Which events change your status](#which-events-change-your-status).
+    - **Away**: Set to Away during meetings and during events matched by a status rule. You’ll continue to receive desktop, email, and push notifications based on your Mattermost notification preferences.
+    - **Do Not Disturb**: Set to Do Not Disturb during meetings and during events matched by a status rule. This disables all desktop, email, and push notifications.
+    - **Only for status rules**: Change your availability only during events whose status rule sets one, such as out of office. Meetings don't change it. This is the default if you never chose an option.
+    - **Don't set status for me**: Never change your availability.
 - **Get Confirmation**: You can manually confirm every availability change, or the plugin can update your availability automatically.
-    - If you select Yes, Mattermost confirms your availability update 5 minutes before each event starts. You’ll also be prompted to change your availability back to Online once an event ends.
+    - If you select Yes, the plugin asks you in a direct message before it changes your availability when an event starts, and again before it changes it back when the event ends.
     - Select No to enable the plugin to update your availability automatically.
-- **Receive notifications during meetings**: During an event, your availability can be set to Away or Do Not Disturb when you’re in a meeting.
-    - Set your availability to **Away** to clearly communicate to others in Mattermost that you’re unavailable. You’ll continue to receive desktop, email, and push notifications based on your Mattermost notification preferences.
-    - Set your availability to **Do Not Disturb** to disable all desktop, email, and push notifications.
-- **Set Custom Status**: The plugin can automatically set your Mattermost [custom status](https://docs.mattermost.com/preferences/set-your-status-availability.html#set-a-custom-status) to :calendar: **In a meeting** while an event is in progress, and clear it when the event ends. See [Which events the plugin treats as meetings](#which-events-the-plugin-treats-as-meetings) for the conditions an event must meet.
-- **Receive reminders**: You can choose to receive an event reminder 5 minutes before a meeting in a direct message.
-- **Daily summary**: You can get a daily summary of your events delivered in a direct message.
+- **Set Custom Status**: The plugin can set your Mattermost [custom status](https://docs.mattermost.com/preferences/set-your-status-availability.html#set-a-custom-status) while an event is in progress and clear it when the event ends. By default it shows :calendar: and the event title; events matched by a status rule show the rule's emoji and text.
+- **Receive Reminders**: You can choose to receive an event reminder 5 minutes before a meeting in a direct message. Out of office and focus time events don't send reminders.
+- **Daily Summary**: You can get a daily summary of your events delivered in a direct message.
 
-### Which events the plugin treats as meetings
+### Which events change your status
 
-The plugin only considers an event to be a meeting if **all three** of the following conditions are true in Google Calendar. Events that don't meet every condition are ignored for both the :calendar: **In a meeting** custom status and availability updates.
+The plugin checks your calendar every 5 minutes and looks 10 minutes ahead, so your status is typically updated 5 to 10 minutes before an event starts rather than at its start time.
 
-1. The event's **Busy/Free** setting is **Busy**. Events marked as **Free** are ignored, because they don't indicate that you're unavailable. New Google Calendar events default to **Busy**.
-2. The event has **at least one guest**. Events without guests are ignored, because they're unlikely to be meetings.
+**Meetings.** An event is a meeting if all of the following are true in Google Calendar:
+
+1. The event's **Busy/Free** setting is **Busy**. New Google Calendar events default to **Busy**.
+2. The event has **at least one guest**. Events without guests are unlikely to be meetings.
 3. The event hasn't been **cancelled**.
+
+**Events matched by a status rule.** Your system admin can set [status rules](configuration.md#status-rules) that match events by their Google Calendar type (**Out of office**, **Focus time**) or by a word in the title, such as "Отпуск". Rules only match your own events: events without guests, or events you organize, so an invitation to someone else's vacation doesn't change your status. These events count even without guests and even if marked **Free**. While one is in progress, its rule decides your availability and custom status, and it takes priority over a meeting at the same time.
 
 **Notes**:
 
-- The plugin checks your calendar every 5 minutes and looks 10 minutes ahead, so your custom status is typically set 5 to 10 minutes before an event starts rather than at its start time.
-- The custom status expires when the event ends. For overlapping or back-to-back events, the plugin keeps the custom status set until the last of those events ends.
+- If you change your availability manually during an event, the plugin leaves it as it is until the event ends.
+- When the event ends, the plugin restores the availability you had before it, as long as you haven't changed it in the meantime.
+- The custom status expires when the event ends. For overlapping or back-to-back events with the same rule, it stays set until the last of them ends.
 - If you already have a custom status set manually, the plugin doesn't replace it.
 
 ## Create a calendar event
