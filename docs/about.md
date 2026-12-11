@@ -5,7 +5,7 @@ The Mattermost Google Calendar integration enables a two-way integration between
 - Create and schedule events, invite guests, and post reminders in channels.
 - Schedule a daily summary of your events, or review your events today, tomorrow, or this week.
 - Receive an event reminder 5 minutes before a meeting via direct message and linked channel message.
-- Automatically set your user status as Away or Do Not Disturb during scheduled events.
+- Automatically set your availability (Away or Do Not Disturb) and custom status during scheduled events, and during out of office, vacation or other events matched by status rules.
 
 See the following documentation to install and use Mattermost Google Calendar integration:
 - [Set up](setup.md) the Mattermost Google Calendar integration
